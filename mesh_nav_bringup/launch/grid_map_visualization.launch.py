@@ -6,23 +6,24 @@ from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 
 def generate_launch_description():
-    pkg_name = 'terrain_nav_bringup'
+    pkg_name = 'mesh_nav_bringup'
     pkg_dir = get_package_share_directory(pkg_name)
-    
-    # Defaults
+
+    # Paths
+    rviz_config = os.path.join(pkg_dir, 'config', 'grid_map_view.rviz')
     default_pcd = os.path.join(pkg_dir, 'maps', 'map.pcd')
 
     # Arguments
-    pcd_file = LaunchConfiguration('pcd_file', default=default_pcd)
-    use_sim_time = LaunchConfiguration('use_sim_time', default='true')
+    use_sim_time = LaunchConfiguration('use_sim_time', default='false')
+    pcd_path = LaunchConfiguration('pcd_path', default=default_pcd)
 
-    # Node
+    # Map Processing Node
     pcd_to_gridmap = Node(
         package=pkg_name,
         executable='pcd_to_gridmap_node',
-        name='pcd_to_gridmap',
+        name='pcd_to_gridmap_node',
         parameters=[{
-            'pcd_filename': pcd_file,
+            'pcd_filename': pcd_path,
             'resolution': 0.1,
             'map_frame_id': 'map',
             'max_slope_deg': 25.0,
@@ -30,9 +31,15 @@ def generate_launch_description():
         }],
         output='screen'
     )
-    
-    # RViz (verify processing)
-    rviz_config = os.path.join(pkg_dir, 'config', 'rviz_mapping.rviz') # Re-use mapping rviz for check
+
+    # Static TF for visualization (map -> base_link at origin if needed)
+    static_tf = Node(
+        package='tf2_ros',
+        executable='static_transform_publisher',
+        arguments=['0', '0', '0', '0', '0', '0', 'map', 'base_link']
+    )
+
+    # RViz
     rviz = Node(
         package='rviz2',
         executable='rviz2',
@@ -42,8 +49,9 @@ def generate_launch_description():
     )
 
     return LaunchDescription([
-        DeclareLaunchArgument('pcd_file', default_value=default_pcd, description='Path to PCD file'),
-        DeclareLaunchArgument('use_sim_time', default_value='true', description='Use sim time'),
+        DeclareLaunchArgument('use_sim_time', default_value='false'),
+        DeclareLaunchArgument('pcd_path', default_value=default_pcd),
         pcd_to_gridmap,
+        static_tf,
         rviz
     ])

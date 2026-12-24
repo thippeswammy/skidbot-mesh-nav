@@ -4,8 +4,8 @@
   xmlns:interface="http://playerstage.sourceforge.net/gazebo/xmlschema/#interface"
   xmlns:sensor="http://playerstage.sourceforge.net/gazebo/xmlschema/#sensor" name="robot">
 
-  <xacro:include filename="$(find terrain_nav_bringup)/urdf/common.urdf.xacro" />
-  <xacro:include filename="$(find terrain_nav_bringup)/urdf/wheel.urdf.xacro" />
+  <xacro:include filename="$(find mesh_nav_bringup)/urdf/common.urdf.xacro" />
+  <xacro:include filename="$(find mesh_nav_bringup)/urdf/wheel.urdf.xacro" />
 
   <xacro:property name="M_PI" value="3.14159265359"/>
 

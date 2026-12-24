@@ -6,7 +6,7 @@ This guide provides a step-by-step workflow to go from a Gazebo simulation to a 
 Ensure the workspace is built and sourced:
 ```bash
 cd /media/thippe/SDV/Ubuntu/github_testing/mesh_navigation
-colcon build --symlink-install --packages-select 3D_vehicle_navigation
+colcon build --symlink-install --packages-select mesh_nav_bringup
 source install/setup.bash
 ```
 
@@ -14,7 +14,7 @@ source install/setup.bash
 Launch your custom world (`basic_ramp.world`) with the robot. This starts Gazebo, the robot state publisher, and the bridge.
 
 ```bash
-ros2 launch 3D_vehicle_navigation mapping_3d.launch.py world_name:=basic_ramp.world
+ros2 launch mesh_nav_bringup mapping_3d.launch.py world_name:=basic_ramp.world
 ```
 *Wait for Gazebo and RViz to open.*
 
@@ -39,8 +39,8 @@ When satisfied with the scan, save the map using the `lidarslam_ros2` service.
 
 2.  **Move and Rename**:
     ```bash
-    mkdir -p src/3D_vehicle_navigation/maps
-    mv map.pcd src/3D_vehicle_navigation/maps/ramp_raw.pcd
+    mkdir -p src/mesh_nav_bringup/maps
+    mv map.pcd src/mesh_nav_bringup/maps/ramp_raw.pcd
     ```
 
 ## 4. Convert PCD to Mesh Map (Critical Step)
@@ -51,7 +51,7 @@ Use `lvr2_reconstruct` to create a surface mesh.
 
 *   **Command**:
     ```bash
-    install/lvr2/bin/lvr2_reconstruct -v 0.1 -i src/3D_vehicle_navigation/maps/ramp_raw.pcd -o ramp_mesh.ply
+    install/lvr2/bin/lvr2_reconstruct -v 0.1 -i src/mesh_nav_bringup/maps/ramp_raw.pcd -o ramp_mesh.ply
     ```
 *   **Flags Explanation**:
     *   `-v 0.1`: **Voxel Size**. This sets the resolution to 10cm.
@@ -65,7 +65,7 @@ Use `lvr2_hdf5_mesh_tool` to convert the standard mesh (`.ply`) into the HDF5 ma
 
 *   **Command**:
     ```bash
-    install/lvr2/bin/lvr2_hdf5_mesh_tool -i ramp_mesh.ply -o src/3D_vehicle_navigation/maps/ramp_map.h5
+    install/lvr2/bin/lvr2_hdf5_mesh_tool -i ramp_mesh.ply -o src/mesh_nav_bringup/maps/ramp_map.h5
     ```
 *   **Flags Explanation**:
     *   `-i`: Input mesh (`.ply`).
@@ -75,13 +75,13 @@ Use `lvr2_hdf5_mesh_tool` to convert the standard mesh (`.ply`) into the HDF5 ma
 ## 5. Configure Navigation
 Update the navigation config file to point to your new map.
 
-1.  **Edit File**: `src/3D_vehicle_navigation/config/mesh_map.yaml` (or custom config).
+1.  **Edit File**: `src/mesh_nav_bringup/config/mesh_map.yaml` (or custom config).
 2.  **Modify Path**:
     ```yaml
     mesh_map:
       ros__parameters:
         mesh_map:
-          mesh_file: "/media/thippe/SDV/Ubuntu/github_testing/mesh_navigation/src/3D_vehicle_navigation/maps/ramp_map.h5"
+          mesh_file: "/media/thippe/SDV/Ubuntu/github_testing/mesh_navigation/src/mesh_nav_bringup/maps/ramp_map.h5"
           # ... existing layer configuration ...
     ```
 
@@ -89,7 +89,7 @@ Update the navigation config file to point to your new map.
 Launch the navigation stack with the new map.
 
 ```bash
-ros2 launch 3D_vehicle_navigation navigation_3d.launch.py
+ros2 launch mesh_nav_bringup navigation_3d.launch.py
 ```
 
 ## 7. Verify Navigation

@@ -6,7 +6,7 @@ This package provides tools for 3D SLAM, terrain analysis, and autonomous naviga
 
 ### 1. Build the Workspace
 ```bash
-colcon build --symlink-install --packages-select 3D_vehicle_navigation
+colcon build --symlink-install --packages-select mesh_nav_bringup
 source install/setup.bash
 ```
 
@@ -14,11 +14,11 @@ source install/setup.bash
 
 1.  **Launch Simulation**:
     ```bash
-    ros2 launch 3D_vehicle_navigation mapping_3d.launch.py
+    ros2 launch mesh_nav_bringup mapping_3d.launch.py
     ```
 2.  **Record SLAM Data**:
     ```bash
-    ./src/3D_vehicle_navigation/record_slam.sh my_session
+    ./src/mesh_nav_bringup/record_slam.sh my_session
     ```
 3.  **Teleoperate**: Use `teleop_twist_keyboard` to cover the environment.
 
@@ -26,7 +26,7 @@ source install/setup.bash
 
 1.  **Run SLAM Playback**:
     ```bash
-    ros2 launch 3D_vehicle_navigation mapping_from_bag.launch.py
+    ros2 launch mesh_nav_bringup mapping_from_bag.launch.py
     ```
 2.  **Play Bag**:
     ```bash
@@ -44,11 +44,11 @@ source install/setup.bash
     ```bash
     mkdir -p maps/
     mv map.pcd maps/
-    colcon build --symlink-install --packages-select 3D_vehicle_navigation
+    colcon build --symlink-install --packages-select mesh_nav_bringup
     ```
 2.  **Launch Navigation**:
     ```bash
-    ros2 launch 3D_vehicle_navigation navigation_3d.launch.py
+    ros2 launch mesh_nav_bringup navigation_3d.launch.py
     ```
 3.  **Set Goal**: Use the **Nav2 Goal** tool in RViz to plan paths over ramps and uneven terrain.
 

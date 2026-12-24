@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
-  <name>terrain_nav_bringup</name>
+  <name>mesh_nav_bringup</name>
   <version>0.0.1</version>
   <description>3D Autonomous Navigation Stack for Uneven Terrain</description>
   <maintainer email="user@example.com">User</maintainer>
@@ -15,13 +15,25 @@
   <depend>sensor_msgs</depend>
   <depend>grid_map_ros</depend>
   <depend>grid_map_msgs</depend>
+  <depend>grid_map_pcl</depend>
   <depend>pcl_ros</depend>
   <depend>pcl_conversions</depend>
   <depend>tf2</depend>
   <depend>tf2_ros</depend>
   <depend>tf2_geometry_msgs</depend>
 
-  <exec_depend>lidarslam_ros2</exec_depend>
+  <exec_depend>scanmatcher</exec_depend>
+  <exec_depend>graph_based_slam</exec_depend>
+  <exec_depend>ros_gz_sim</exec_depend>
+  <exec_depend>ros_gz_bridge</exec_depend>
+  <exec_depend>robot_localization</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <exec_depend>mbf_msgs</exec_depend>
+  <exec_depend>mbf_mesh_nav</exec_depend>
+  <exec_depend>cvp_mesh_planner</exec_depend>
+  <exec_depend>mesh_controller</exec_depend>
+  <exec_depend>mesh_layers</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
   <exec_depend>nav2_bringup</exec_depend>
   <exec_depend>xacro</exec_depend>
   <exec_depend>robot_state_publisher</exec_depend>

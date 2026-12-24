@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>3d_Mesh_robot: 3D mesh navigation over uneven terrain in ROS 2</title>
-  <meta name="description" content="A ROS 2 workspace that brings together Move Base Flex, mesh_navigation, mesh_tools, LVR2, lidarslam_ros2 and elevation_mapping_cupy with a custom terrain_nav_bringup package: a Gazebo uneven-terrain world, a LiDAR robot, PCD, PLY and HDF5 terrain maps and launch files for mesh-based and grid-based navigation.">
+  <meta name="description" content="A ROS 2 workspace that brings together Move Base Flex, mesh_navigation, mesh_tools, LVR2, lidarslam_ros2 and elevation_mapping_cupy with a custom mesh_nav_bringup package: a Gazebo uneven-terrain world, a LiDAR robot, PCD, PLY and HDF5 terrain maps and launch files for mesh-based and grid-based navigation.">
   <meta name="theme-color" content="#06060f">
   <meta property="og:type" content="website">
   <meta property="og:title" content="3d_Mesh_robot: 3D mesh navigation over uneven terrain in ROS 2">
-  <meta property="og:description" content="A ROS 2 workspace that brings together Move Base Flex, mesh_navigation, mesh_tools, LVR2, lidarslam_ros2 and elevation_mapping_cupy with a custom terrain_nav_bringup package: a Gazebo uneven-terrain world, a LiDAR robot, PCD, PLY and HDF5 terrain maps and launch files for mesh-based and grid-based navigation.">
-  <meta property="og:url" content="https://thippeswammy.github.io/3d_Mesh_robot/">
-  <link rel="canonical" href="https://thippeswammy.github.io/3d_Mesh_robot/">
+  <meta property="og:description" content="A ROS 2 workspace that brings together Move Base Flex, mesh_navigation, mesh_tools, LVR2, lidarslam_ros2 and elevation_mapping_cupy with a custom mesh_nav_bringup package: a Gazebo uneven-terrain world, a LiDAR robot, PCD, PLY and HDF5 terrain maps and launch files for mesh-based and grid-based navigation.">
+  <meta property="og:url" content="https://thippeswammy.github.io/mesh-navigation-robot/">
+  <link rel="canonical" href="https://thippeswammy.github.io/mesh-navigation-robot/">
   <link rel="icon" href="https://avatars.githubusercontent.com/u/73697198?v=4">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -261,11 +261,11 @@
     <div class="hero-left reveal">
       <div class="eyebrow">ROS 2 · Gazebo Sim · Mesh navigation</div>
       <h1>3d_Mesh_robot: <span class="g">navigating uneven terrain on a 3D mesh</span></h1>
-      <p class="lead">An integration workspace for driving a LiDAR robot over ramps and platforms in Gazebo. It bundles six open-source navigation and mapping projects next to <code>terrain_nav_bringup</code>, the package that ties them together: robot model, world, terrain maps, configuration, launch files and small glue nodes.</p>
-      <div class="btns"><a class="btn primary" href="https://github.com/thippeswammy/3d_Mesh_robot"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>Code on GitHub</a><a class="btn" href="https://github.com/thippeswammy/3d_Mesh_robot/blob/master/terrain_nav_bringup/README.md">Bringup README</a><a class="btn" href="https://github.com/thippeswammy/3d_Mesh_robot/blob/master/terrain_nav_bringup/pipeline_guide.md">Mesh pipeline guide</a></div>
+      <p class="lead">An integration workspace for driving a LiDAR robot over ramps and platforms in Gazebo. It bundles six open-source navigation and mapping projects next to <code>mesh_nav_bringup</code>, the package that ties them together: robot model, world, terrain maps, configuration, launch files and small glue nodes.</p>
+      <div class="btns"><a class="btn primary" href="https://github.com/thippeswammy/mesh-navigation-robot"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>Code on GitHub</a><a class="btn" href="https://github.com/thippeswammy/mesh-navigation-robot/blob/master/mesh_nav_bringup/README.md">Bringup README</a><a class="btn" href="https://github.com/thippeswammy/mesh-navigation-robot/blob/master/mesh_nav_bringup/pipeline_guide.md">Mesh pipeline guide</a></div>
       <div class="tags"><span class="tag">ROS 2</span><span class="tag">Gazebo Sim (Ignition)</span><span class="tag">Move Base Flex</span><span class="tag">mesh_navigation</span><span class="tag">LVR2</span><span class="tag">lidarslam_ros2</span><span class="tag">elevation_mapping_cupy</span><span class="tag">grid_map</span><span class="tag">PCL</span><span class="tag">Nav2</span><span class="tag">C++</span><span class="tag">Python</span></div>
     </div>
-    <div class="hero-right reveal"><div class="metrics"><div class="metric"><b>6</b><span>bundled upstream projects, credited below</span></div><div class="metric"><b>11</b><span>launch files in terrain_nav_bringup</span></div><div class="metric"><b>8</b><span>mesh cost layers configured for Move Base Flex</span></div><div class="metric"><b>.pcd .ply .dae .h5</b><span>terrain map formats in map/</span></div></div></div>
+    <div class="hero-right reveal"><div class="metrics"><div class="metric"><b>6</b><span>bundled upstream projects, credited below</span></div><div class="metric"><b>11</b><span>launch files in mesh_nav_bringup</span></div><div class="metric"><b>8</b><span>mesh cost layers configured for Move Base Flex</span></div><div class="metric"><b>.pcd .ply .dae .h5</b><span>terrain map formats in map/</span></div></div></div>
   </div>
   
 </div>
@@ -274,7 +274,7 @@
   <div class="wrap">
     <div class="part-head reveal"><div class="part-num">01</div><div><div class="kicker">Overview</div><h2>Why a mesh instead of a 2D grid</h2></div></div>
     <div class="reveal"><p class="lead">A 2D occupancy grid cannot tell a drivable ramp from a wall. <code>mesh_navigation</code> represents the ground as a triangle mesh and puts cost layers such as height difference and roughness on its vertices, so a planner can route a robot up slopes and around steps.</p><p class="lead">This repository sets that stack up in simulation. A differential-drive robot with a 3D LiDAR, a 2D LiDAR and an IMU drives in a Gazebo world with ramps, a platform and obstacles. The terrain is stored as a point cloud, a mesh and an LVR2 HDF5 map, and the launch files run either mesh navigation through Move Base Flex or Nav2 on a grid made from the point cloud.</p>
-    <div class="takeaway"><b>What is original here.</b> <code>terrain_nav_bringup/</code> is the owner's own package: launch files, configuration, the <code>mesh_bot</code> URDF, the uneven-terrain world and maps, the <code>pcd_to_gridmap_node</code> C++ node and the Python helper scripts. The other six top-level folders are copies of upstream open-source projects, kept with their own licenses and READMEs.</div>
+    <div class="takeaway"><b>What is original here.</b> <code>mesh_nav_bringup/</code> is the owner's own package: launch files, configuration, the <code>mesh_bot</code> URDF, the uneven-terrain world and maps, the <code>pcd_to_gridmap_node</code> C++ node and the Python helper scripts. The other six top-level folders are copies of upstream open-source projects, kept with their own licenses and READMEs.</div>
     </div>
   </div>
 </section>
@@ -293,7 +293,7 @@
 <tr><td><code>lidarslam_ros2/</code></td><td><a href="https://github.com/rsasaki0109/lidarslam_ros2">rsasaki0109/lidarslam_ros2</a>, with <a href="https://github.com/rsasaki0109/ndt_omp_ros2">ndt_omp_ros2</a> (from <a href="https://github.com/koide3/ndt_omp">koide3/ndt_omp</a>)</td><td>BSD-2-Clause (Ryohei Sasaki; ndt_omp: k.koide)</td><td>3D LiDAR SLAM: scan matcher and graph-based SLAM, PCD map saving</td></tr>
 <tr><td><code>elevation_mapping_cupy/</code></td><td><a href="https://github.com/leggedrobotics/elevation_mapping_cupy">leggedrobotics/elevation_mapping_cupy</a></td><td>MIT (ETH Zurich, Takahiro Miki)</td><td>GPU elevation mapping from the LiDAR point cloud</td></tr>
 </tbody></table></div>
-<p class="small" style="margin-top: 10px;">The repository is a single snapshot commit, so it does not record whether the bundled copies were changed from upstream. <code>terrain_nav_bringup/ecosystem_overview.md</code> gives a short summary of how these pieces fit together.</p>
+<p class="small" style="margin-top: 10px;">The repository is a single snapshot commit, so it does not record whether the bundled copies were changed from upstream. <code>mesh_nav_bringup/ecosystem_overview.md</code> gives a short summary of how these pieces fit together.</p>
     </div>
   </div>
 </section>
@@ -377,7 +377,7 @@
 <section class="part" id="quickstart">
   <div class="wrap">
     <div class="part-head reveal"><div class="part-num">05</div><div><div class="kicker">Run it</div><h2>Quick start</h2></div></div>
-    <div class="reveal"><p class="lead">Clone the repository into the <code>src</code> folder of a ROS 2 colcon workspace (its top-level folders are the packages) and build it. The bringup <code>README.md</code> still uses the package's earlier name <code>3D_vehicle_navigation</code>; the package is now called <code>terrain_nav_bringup</code>, as used below.</p>
+    <div class="reveal"><p class="lead">Clone the repository into the <code>src</code> folder of a ROS 2 colcon workspace (its top-level folders are the packages) and build it. The bringup <code>README.md</code> still uses the package's earlier name <code>mesh_nav_bringup</code>; the package is now called <code>mesh_nav_bringup</code>, as used below.</p>
     <div class="grid3">
   <div>
     <h3>1. Build</h3>
@@ -387,22 +387,22 @@ source install/setup.bash</code></pre>
   </div>
   <div>
     <h3>2. Mesh navigation</h3>
-    <pre><button class="copy">Copy</button><code>ros2 launch terrain_nav_bringup mesh_navigation_3d.launch.py
+    <pre><button class="copy">Copy</button><code>ros2 launch mesh_nav_bringup mesh_navigation_3d.launch.py
 <span class="c"># or with another mesh</span>
-ros2 launch terrain_nav_bringup mesh_navigation_3d.launch.py \
+ros2 launch mesh_nav_bringup mesh_navigation_3d.launch.py \
   mesh_map_path:=/path/to/mesh.ply</code></pre>
     <p class="small" style="margin-top: 8px;">Set a goal in RViz; the goal bridge forwards it to Move Base Flex.</p>
   </div>
   <div>
     <h3>3. SLAM, mesh and grid</h3>
-    <pre><button class="copy">Copy</button><code>ros2 launch terrain_nav_bringup mapping_3d.launch.py
+    <pre><button class="copy">Copy</button><code>ros2 launch mesh_nav_bringup mapping_3d.launch.py
 ros2 run teleop_twist_keyboard teleop_twist_keyboard
 ros2 service call /map_save std_srvs/srv/Empty {}
 <span class="c"># PCD -> mesh -> HDF5 map</span>
 install/lvr2/bin/lvr2_reconstruct -v 0.1 -i map.pcd -o mesh.ply
 install/lvr2/bin/lvr2_hdf5_mesh_tool -i mesh.ply -o map.h5
 <span class="c"># Nav2 on the PCD-derived grid</span>
-ros2 launch terrain_nav_bringup navigation_3d.launch.py map_pcd:=/path/to/map.pcd</code></pre>
+ros2 launch mesh_nav_bringup navigation_3d.launch.py map_pcd:=/path/to/map.pcd</code></pre>
   </div>
 </div>
 <h3 style="margin-top: 34px;">Repository layout</h3>
@@ -410,12 +410,12 @@ ros2 launch terrain_nav_bringup navigation_3d.launch.py map_pcd:=/path/to/map.pc
 <table class="simple">
 <thead><tr><th>Path</th><th>Contents</th></tr></thead>
 <tbody>
-<tr><td><code>terrain_nav_bringup/launch/</code></td><td>Simulation, mapping, bag replay, perception, mesh and Nav2 navigation, grid-map viewer and bring-up-all launch files</td></tr>
-<tr><td><code>terrain_nav_bringup/config/</code></td><td>Move Base Flex mesh, Nav2, lidarslam_ros2, elevation mapping and EKF parameters; RViz configs</td></tr>
-<tr><td><code>terrain_nav_bringup/src/pcd_to_gridmap_node.cpp</code></td><td>PCD to grid_map, occupancy grid and point-cloud publisher</td></tr>
-<tr><td><code>terrain_nav_bringup/scripts/</code></td><td>Localization, goal bridge, grid-map-to-mesh, PCD tools, HDF5 viewer and test goal scripts</td></tr>
-<tr><td><code>terrain_nav_bringup/urdf/</code>, <code>worlds/</code>, <code>map/</code></td><td>Robot model, uneven-terrain world and terrain maps</td></tr>
-<tr><td><code>terrain_nav_bringup/*.md</code>, <code>*.sh</code></td><td>README, mesh pipeline guide, ecosystem overview; bag recording and grid-map scripts</td></tr>
+<tr><td><code>mesh_nav_bringup/launch/</code></td><td>Simulation, mapping, bag replay, perception, mesh and Nav2 navigation, grid-map viewer and bring-up-all launch files</td></tr>
+<tr><td><code>mesh_nav_bringup/config/</code></td><td>Move Base Flex mesh, Nav2, lidarslam_ros2, elevation mapping and EKF parameters; RViz configs</td></tr>
+<tr><td><code>mesh_nav_bringup/src/pcd_to_gridmap_node.cpp</code></td><td>PCD to grid_map, occupancy grid and point-cloud publisher</td></tr>
+<tr><td><code>mesh_nav_bringup/scripts/</code></td><td>Localization, goal bridge, grid-map-to-mesh, PCD tools, HDF5 viewer and test goal scripts</td></tr>
+<tr><td><code>mesh_nav_bringup/urdf/</code>, <code>worlds/</code>, <code>map/</code></td><td>Robot model, uneven-terrain world and terrain maps</td></tr>
+<tr><td><code>mesh_nav_bringup/*.md</code>, <code>*.sh</code></td><td>README, mesh pipeline guide, ecosystem overview; bag recording and grid-map scripts</td></tr>
 <tr><td><code>move_base_flex/</code>, <code>mesh_navigation/</code>, <code>mesh_tools/</code>, <code>lvr2/</code>, <code>lidarslam_ros2/</code>, <code>elevation_mapping_cupy/</code></td><td>Bundled upstream projects (see Credits)</td></tr>
 </tbody></table></div>
     </div>
@@ -434,7 +434,7 @@ ros2 launch terrain_nav_bringup navigation_3d.launch.py map_pcd:=/path/to/map.pc
     <span>© 2026 Thippeswamy K S</span>
     <a href="https://thippeswammy.github.io/">Portfolio</a>
     <a href="https://github.com/thippeswammy">GitHub</a>
-    <a href="https://github.com/thippeswammy/3d_Mesh_robot">Source of this project</a>
+    <a href="https://github.com/thippeswammy/mesh-navigation-robot">Source of this project</a>
   </div>
 </footer>
 

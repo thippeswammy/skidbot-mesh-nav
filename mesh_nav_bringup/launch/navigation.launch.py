@@ -6,7 +6,7 @@ from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 
 def generate_launch_description():
-    pkg_name = 'terrain_nav_bringup'
+    pkg_name = 'mesh_nav_bringup'
     pkg_dir = get_package_share_directory(pkg_name)
     
     # Configs

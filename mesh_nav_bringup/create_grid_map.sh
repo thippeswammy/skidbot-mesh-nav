@@ -7,7 +7,7 @@
 set -e
 
 # Package and Paths
-PKG_NAME="3D_vehicle_navigation"
+PKG_NAME="mesh_nav_bringup"
 WORKSPACE_DIR="/media/thippe/SDV/Ubuntu/github_testing/mesh_navigation"
 MAPS_DIR="${WORKSPACE_DIR}/src/${PKG_NAME}/maps"
 # Default to map.pcd if no argument provided

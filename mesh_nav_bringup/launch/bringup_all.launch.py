@@ -6,7 +6,7 @@ from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
 
 def generate_launch_description():
-    pkg_name = 'terrain_nav_bringup'
+    pkg_name = 'mesh_nav_bringup'
     pkg_dir = get_package_share_directory(pkg_name)
 
     # 1. Simulation
