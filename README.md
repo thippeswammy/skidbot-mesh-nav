@@ -36,6 +36,10 @@ Building the whole workspace also builds `elevation_mapping_cupy`, which needs a
 ros2 launch mesh_nav_bringup mesh_navigation_3d.launch.py
 ```
 
+Sometimes the Gazebo to ROS bridge (`parameter_bridge`) crashes at startup, and no clock or sensor data arrives. Stop the launch and start it again.
+
+The RViz mesh and Move Base Flex plugins that the RViz layout refers to are not part of the build command above and were not tested. Goals sent with **2D Goal Pose** are forwarded to the mesh planner.
+
 ## Still here from before
 
 `navigation_3d.launch.py` uses Nav2 instead of the mesh planner. It stays until mesh navigation works on the terrain. Nav2 with a 3D lidar otherwise lives in [nav2-3d-lidar-robot](https://github.com/thippeswammy/nav2-3d-lidar-robot).
