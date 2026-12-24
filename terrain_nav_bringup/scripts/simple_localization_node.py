@@ -1,16 +1,12 @@
 #!/usr/bin/env python3
 
 import numpy as np
-# Patch np.float for compatibility with transforms3d/old libraries
-if not hasattr(np, 'float'):
-    np.float = float
 
 import rclpy
 from rclpy.node import Node
 from geometry_msgs.msg import PoseStamped, TransformStamped, PoseArray
 from nav_msgs.msg import Odometry
 import tf2_ros
-import tf_transformations
 from rclpy.duration import Duration
 from rclpy.qos import QoSProfile, ReliabilityPolicy, HistoryPolicy
 
@@ -72,8 +68,7 @@ class SimpleLocalizationNode(Node):
             t_odom_base = self.transform_to_matrix(trans.transform)
             
             # 3. Compute T_map_odom
-            t_odom_base_inv = tf_transformations.inverse_matrix(t_odom_base)
-            t_map_odom = tf_transformations.concatenate_matrices(t_map_base, t_odom_base_inv)
+            t_map_odom = t_map_base @ np.linalg.inv(t_odom_base)
             
             # 4. publish
             self.publish_transform(t_map_odom, stamp)
@@ -82,15 +77,34 @@ class SimpleLocalizationNode(Node):
             self.get_logger().warn(f"Could not lookup odom->base: {e}", throttle_duration_sec=5.0)
             pass
 
-    def pose_to_matrix(self, pose):
-        t = [pose.position.x, pose.position.y, pose.position.z]
-        r = [pose.orientation.x, pose.orientation.y, pose.orientation.z, pose.orientation.w]
-        return tf_transformations.compose_matrix(translate=t, angles=tf_transformations.euler_from_quaternion(r))
-
     def transform_to_matrix(self, transform):
-        t = [transform.translation.x, transform.translation.y, transform.translation.z]
-        r = [transform.rotation.x, transform.rotation.y, transform.rotation.z, transform.rotation.w]
-        return tf_transformations.compose_matrix(translate=t, angles=tf_transformations.euler_from_quaternion(r))
+        """Return the 4x4 homogeneous matrix of a geometry_msgs/Transform."""
+        q = transform.rotation
+        x, y, z, w = np.array([q.x, q.y, q.z, q.w]) / np.linalg.norm([q.x, q.y, q.z, q.w])
+        matrix = np.identity(4)
+        matrix[:3, :3] = [
+            [1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
+            [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+            [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)],
+        ]
+        t = transform.translation
+        matrix[:3, 3] = [t.x, t.y, t.z]
+        return matrix
+
+    @staticmethod
+    def matrix_to_quaternion(matrix):
+        """Return (x, y, z, w) for the rotation part of a 4x4 matrix."""
+        m = matrix[:3, :3]
+        # Eigenvector of the largest eigenvalue of this symmetric matrix is the quaternion
+        k = np.array([
+            [m[0, 0] - m[1, 1] - m[2, 2], 0, 0, 0],
+            [m[0, 1] + m[1, 0], m[1, 1] - m[0, 0] - m[2, 2], 0, 0],
+            [m[0, 2] + m[2, 0], m[1, 2] + m[2, 1], m[2, 2] - m[0, 0] - m[1, 1], 0],
+            [m[2, 1] - m[1, 2], m[0, 2] - m[2, 0], m[1, 0] - m[0, 1], m[0, 0] + m[1, 1] + m[2, 2]],
+        ]) / 3.0
+        values, vectors = np.linalg.eigh(k)
+        q = vectors[:, np.argmax(values)]
+        return q if q[3] >= 0 else -q
 
     def publish_transform(self, matrix, stamp):
         t = TransformStamped()
@@ -98,17 +112,11 @@ class SimpleLocalizationNode(Node):
         t.header.frame_id = self.map_frame
         t.child_frame_id = self.odom_frame
         
-        try:
-            scale, shear, angles, trans, persp = tf_transformations.decompose_matrix(matrix)
-        except Exception as e:
-            self.get_logger().error(f"Failed to decompose matrix: {e}")
-            return
-            
-        t.transform.translation.x = float(trans[0])
-        t.transform.translation.y = float(trans[1])
-        t.transform.translation.z = float(trans[2])
+        t.transform.translation.x = float(matrix[0, 3])
+        t.transform.translation.y = float(matrix[1, 3])
+        t.transform.translation.z = float(matrix[2, 3])
         
-        q = tf_transformations.quaternion_from_euler(*angles)
+        q = self.matrix_to_quaternion(matrix)
         t.transform.rotation.x = float(q[0])
         t.transform.rotation.y = float(q[1])
         t.transform.rotation.z = float(q[2])

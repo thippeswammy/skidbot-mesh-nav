@@ -71,7 +71,6 @@ def generate_launch_description():
             '/model/my_bot/joint_states@sensor_msgs/msg/JointState[ignition.msgs.Model',
             '/model/my_bot/imu@sensor_msgs/msg/Imu[ignition.msgs.IMU',
             '/world/uneven_terrain/clock@rosgraph_msgs/msg/Clock[ignition.msgs.Clock',
-            '/model/my_bot/ground_truth@tf2_msgs/msg/TFMessage[ignition.msgs.Pose_V',
             '/model/my_bot/pose@tf2_msgs/msg/TFMessage[gz.msgs.Pose_V'
 
         ],
@@ -81,7 +80,7 @@ def generate_launch_description():
             ('/model/my_bot/cmd_vel', '/cmd_vel'),
             ('/model/my_bot/imu', '/imu'),
             ('/world/uneven_terrain/clock', '/clock'),
-            ('/model/my_bot/ground_truth', '/tf_gt')
+            ('/model/my_bot/pose', '/tf_gt')
         ],
         parameters=[{'use_sim_time': use_sim_time}],
         output='screen'

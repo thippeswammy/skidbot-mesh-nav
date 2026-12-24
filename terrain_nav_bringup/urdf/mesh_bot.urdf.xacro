@@ -273,12 +273,14 @@
   </gazebo>
 
   <gazebo>
-    <plugin filename="libignition-gazebo6-pose-publisher-system.so" name="ignition::gazebo::systems::PosePublisher">
+    <plugin filename="libignition-gazebo-pose-publisher-system.so" name="ignition::gazebo::systems::PosePublisher">
       <publish_link_pose>true</publish_link_pose>
+      <!-- world -> robot pose, used as ground truth by simple_localization_node -->
+      <publish_model_pose>true</publish_model_pose>
       <publish_nested_model_pose>true</publish_nested_model_pose>
       <use_pose_vector_msg>true</use_pose_vector_msg>
-      <static_publisher>true</static_publisher>
-      <static_update_rate>50</static_update_rate>
+      <static_publisher>false</static_publisher>
+      <update_frequency>50</update_frequency>
     </plugin>
   </gazebo>
 
