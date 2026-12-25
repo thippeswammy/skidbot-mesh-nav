@@ -131,6 +131,7 @@ class MoveBaseAction
   }
 
   ExePath::Goal exe_path_goal_;
+  rclcpp_action::GoalUUID exe_path_goal_id_{};  //!< of the exe_path run made for the current goal
   rclcpp_action::Client<ExePath>::SendGoalOptions exe_path_send_goal_options_;
   GetPath::Goal get_path_goal_;
   std::shared_future<rclcpp_action::ClientGoalHandle<GetPath>::SharedPtr> get_path_goal_handle_;

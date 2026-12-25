@@ -51,6 +51,15 @@ bool ObstacleLayer::initialize()
   }
   {
     rcl_interfaces::msg::ParameterDescriptor desc;
+    desc.name = layer_namespace_ + '.' + "min_obstacle_height";
+    desc.description = "Points closer than this to the surface along the vertical axis are treated as the "
+    "surface itself and not added to the cost map. Without it, lidar returns from the ground mark the ground "
+    "as an obstacle.";
+    desc.type = rcl_interfaces::msg::ParameterType::PARAMETER_DOUBLE;
+    config_.min_obstacle_height = node_->declare_parameter(desc.name, config_.min_obstacle_height, desc);
+  }
+  {
+    rcl_interfaces::msg::ParameterDescriptor desc;
     desc.name = layer_namespace_ + '.' + "topic";
     desc.description = "The ROS topic to subscribe to. The message type must be PointCloud2! "
       "This parameter is not reconfigurable at runtime!";
@@ -244,7 +253,7 @@ void ObstacleLayer::processPointCloud(const sensor_msgs::msg::PointCloud2::Const
   std::set<lvr2::VertexHandle> lethals;
   for (size_t idx = 0; idx < hits.size(); idx++)
   {
-    if (hits[idx] && results[idx].dist <= config_.robot_height)
+    if (hits[idx] && results[idx].dist >= config_.min_obstacle_height && results[idx].dist <= config_.robot_height)
     {
       const lvr2::FaceHandle face(results[idx].face_id);
       for (const auto vertex: map->mesh()->getVerticesOfFace(face))
@@ -313,6 +322,11 @@ rcl_interfaces::msg::SetParametersResult ObstacleLayer::reconfigureCallback(
     {
       config_.max_obstacle_dist = param.as_double();
       RCLCPP_INFO(get_logger(), "Parameter 'max_obstacle_dist' reconfigured to '%f'", config_.max_obstacle_dist);
+    }
+    else if (layer_namespace_ + ".min_obstacle_height" == param.get_name())
+    {
+      config_.min_obstacle_height = param.as_double();
+      RCLCPP_INFO(get_logger(), "Parameter 'min_obstacle_height' reconfigured to '%f'", config_.min_obstacle_height);
     }
     else if (layer_namespace_ + ".tf_tolerance" == param.get_name())
     {

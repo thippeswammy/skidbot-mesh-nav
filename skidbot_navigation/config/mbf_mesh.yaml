@@ -87,6 +87,7 @@ move_base_flex:
         type: 'mesh_layers/ObstacleLayer'
         combination_weight: 1.0
         robot_height: 0.7 
+        min_obstacle_height: 0.1 # lower points are the ground itself
         max_obstacle_dist: 10.0
         topic: '/model/skidbot/cloud' # Use the point cloud directly
 

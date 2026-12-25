@@ -2,7 +2,7 @@ import os
 
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, OpaqueFunction
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node, SetParameter
@@ -23,6 +23,13 @@ def generate_launch_description():
     default_mesh_map = os.path.join(get_package_share_directory('skidbot_mapping'), 'maps', 'uneven_terrain.ply')
     # Use a writable path in the home directory or workspace for the working file
     default_mesh_working = os.path.expanduser('~/mesh_navigation_map.h5')
+
+    # mesh_map keeps the computed layers in the working file and reuses them, so a file left by an
+    # earlier run would hide a changed mesh or changed layer settings
+    def remove_old_working_file(context):
+        path = LaunchConfiguration('mesh_map_working_path').perform(context)
+        if path == default_mesh_working and os.path.exists(path):
+            os.remove(path)
 
     # Launch Parameters
     use_sim_time = LaunchConfiguration('use_sim_time')
@@ -173,6 +180,7 @@ def generate_launch_description():
         DeclareLaunchArgument('mesh_map_path', default_value=default_mesh_map, description='Path to .ply mesh file'),
         DeclareLaunchArgument('mesh_map_working_path', default_value=default_mesh_working, description='Path to .h5 working map file'),
         
+        OpaqueFunction(function=remove_old_working_file),
         gazebo,
         spawn_entity,
         robot_state_publisher,

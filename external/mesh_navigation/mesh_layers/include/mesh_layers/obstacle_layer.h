@@ -142,6 +142,7 @@ private:
   struct {
     double robot_height = std::numeric_limits<float>::infinity();
     double max_obstacle_dist = std::numeric_limits<float>::infinity();
+    double min_obstacle_height = 0.0;
     lvr2::Vector3f down_axis;
     std::string axis_frame_id;
     std::string topic;

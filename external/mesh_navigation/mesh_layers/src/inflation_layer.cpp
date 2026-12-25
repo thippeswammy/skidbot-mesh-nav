@@ -312,10 +312,8 @@ bool InflationLayer::waveFrontUpdate(
   return false;
 }
 
-float InflationLayer::fading(const float squared_distance)
+float InflationLayer::fading(const float distance)
 {
-  const float distance = sqrt(squared_distance);
-
   if (distance > config_.inflation_radius)
   {
     return 0;
@@ -507,7 +505,7 @@ mesh_map::Vector InflationLayer::vectorAt(const std::array<lvr2::VertexHandle, 3
   if (distance > config_.inscribed_radius)
   {
     float alpha =
-        (sqrt(distance) - config_.inscribed_radius) / (config_.inflation_radius - config_.inscribed_radius) * M_PI;
+        (distance - config_.inscribed_radius) / (config_.inflation_radius - config_.inscribed_radius) * M_PI;
     return mesh_map::linearCombineBarycentricCoords(vertices, vector_map_, barycentric_coords) * config_.inscribed_value *
            (cos(alpha) + 1) / 2.0;
   }
@@ -548,7 +546,7 @@ mesh_map::Vector InflationLayer::vectorAt(const lvr2::VertexHandle& vH)
     if (distance > config_.inscribed_radius)
     {
       float alpha =
-          (sqrt(distance) - config_.inscribed_radius) / (config_.inflation_radius - config_.inscribed_radius) * M_PI;
+          (distance - config_.inscribed_radius) / (config_.inflation_radius - config_.inscribed_radius) * M_PI;
       return vec * config_.inscribed_value * (cos(alpha) + 1) / 2.0;
     }
 

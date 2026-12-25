@@ -166,6 +166,8 @@ bool MoveBaseAction::checkAndHandleMoveBaseActionCanceled() {
 void MoveBaseAction::start(std::shared_ptr<GoalHandle> goal_handle)
 {
   goal_handle_ = goal_handle;
+  // no exe_path run belongs to this goal yet
+  exe_path_goal_id_ = rclcpp_action::GoalUUID{};
   dist_to_goal_ = std::numeric_limits<double>::infinity();
   action_state_ = GET_PATH;
   RCLCPP_DEBUG_STREAM(rclcpp::get_logger("move_base"), "Start action \"move_base\"");
@@ -219,6 +221,7 @@ void MoveBaseAction::start(std::shared_ptr<GoalHandle> goal_handle)
 void MoveBaseAction::actionExePathGoalResponse(const rclcpp_action::ClientGoalHandle<ExePath>::ConstSharedPtr& exe_path_goal_handle)
 {
   if (exe_path_goal_handle) {
+    exe_path_goal_id_ = exe_path_goal_handle->get_goal_id();
     RCLCPP_DEBUG_STREAM(rclcpp::get_logger("move_base"), "The \"exe_path\" action goal (stamp " << exe_path_goal_handle->get_goal_stamp().seconds() << ") has been accepted.");
   } else {
     RCLCPP_ERROR(rclcpp::get_logger("move_base"), "The last action goal to \"exe_path\" has been rejected");
@@ -376,6 +379,16 @@ void MoveBaseAction::actionGetPathResult(const rclcpp_action::ClientGoalHandle<G
 
 void MoveBaseAction::actionExePathResult(const rclcpp_action::ClientGoalHandle<ExePath>::WrappedResult &result)
 {
+  // A new plan or a new goal replaces the running exe_path goal, whose result still arrives here.
+  // It says nothing about the current goal: acting on it aborts that goal, and the server then dies
+  // when the robot reaches it.
+  if (result.goal_id != exe_path_goal_id_ ||
+      (result.code == rclcpp_action::ResultCode::ABORTED &&
+       result.result->outcome == mbf_msgs::action::ExePath::Result::CANCELED))
+  {
+    return;
+  }
+
   if(checkAndHandleMoveBaseActionCanceled()) { return; }
 
   RCLCPP_DEBUG_STREAM(rclcpp::get_logger("move_base"), "Action \"exe_path\" finished.");

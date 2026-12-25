@@ -10,13 +10,30 @@ Tested on ROS 2 Jazzy:
 |---|---|
 | Build of the mesh stack and the `skidbot_*` packages | Works |
 | Simulation, localization, goal forwarding from RViz | Works |
-| Planning and driving on a flat test mesh, obstacle layer off | Works |
-| Planning on the included terrain maps | **Does not work** |
+| Planning and driving on the included terrain (ramps, platform, obstacles), obstacle layer on | Works |
+| A new obstacle seen only by the lidar | Works: the path goes around it |
+| Nav2 in place of the mesh planner | **Does not work** |
 
-Two problems remain:
+These results are from the simulator, with the robot's position taken from Gazebo's ground truth.
 
-1. **The included maps are not drivable surfaces.** They are an export of the world's collision shapes, with tops, bottoms and walls. `height_diff` marks almost every vertex as too steep. A new mesh of the ground surface is needed.
-2. **The obstacle layer blocks every path.** This happens even on a flat mesh. Its input is the raw point cloud, ground returns included, which is the likely reason.
+## The navigation mesh
+
+`skidbot_mapping/maps/uneven_terrain.ply` is the drivable surface of the world: one connected sheet, with walls, obstacles and the sides of the platform left out. After changing the world, make it again:
+
+```bash
+python3 skidbot_gazebo/scripts/sdf_to_ply.py skidbot_gazebo/worlds/uneven_terrain.world \
+    skidbot_mapping/maps/uneven_terrain.ply
+```
+
+then rebuild `skidbot_mapping`. The launch file starts a fresh working file (`~/mesh_navigation_map.h5`) each time, so the new mesh and any changed layer settings take effect. If you pass your own `mesh_map_working_path`, delete that file after such a change.
+
+## Changes to third-party code
+
+| Where | Change |
+|---|---|
+| `mesh_layers` obstacle layer | New `min_obstacle_height`, so that lidar returns from the ground are not counted as obstacles |
+| `mesh_layers` inflation layer | `inflation_radius` and `inscribed_radius` are now applied in metres; a stray square root had shrunk a 0.4 m keep-out to 0.16 m |
+| `mbf_abstract_nav` | A new goal sent while driving no longer crashes the server when the robot arrives |
 
 ## Packages
 
@@ -55,7 +72,7 @@ Building the whole workspace also builds `elevation_mapping_cupy`, which needs a
 | `ros2 launch skidbot_navigation sim_nav2.launch.py` | Nav2 in place of the mesh planner (does not work yet, see below) |
 | `ros2 launch skidbot_bringup full_stack.launch.py` | Needs `elevation_mapping_cupy` and CUDA (not tested) |
 
-Since the split, `sim_mesh_navigation.launch.py` has reached a goal only on a flat test mesh, with the `obstacle` and `obstacle_inflation` layers removed from `mbf_mesh.yaml`. As committed, it answers `No path found`. The simulation and mapping launches were only checked for starting up and using the right clock.
+`sim_mesh_navigation.launch.py` has been tested by driving to goals across the terrain, with and without an added box, and by sending new goals while driving. The controller finishes a goal only once the robot also faces roughly the goal's direction. The simulation and mapping launches were only checked for starting up and using the right clock.
 
 `sim_nav2.launch.py` needs `ros-<distro>-spatio-temporal-voxel-layer`. Even with it, Nav2 does not become active on Jazzy: its bring-up also starts a collision monitor, which `nav2.yaml` does not configure, and stops there. The docking server it starts is not configured either.
 
