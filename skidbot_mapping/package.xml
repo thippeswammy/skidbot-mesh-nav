@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>skidbot_mapping</name>
+  <version>0.1.0</version>
+  <description>Mapping for skidbot: 3D lidar SLAM, grid maps, mesh generation and the saved maps</description>
+  <maintainer email="thippeswamy636408@gmail.com">thippe</maintainer>
+  <license>TODO: License declaration</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>rclcpp</depend>
+  <depend>geometry_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>grid_map_ros</depend>
+  <depend>grid_map_msgs</depend>
+  <depend>grid_map_pcl</depend>
+  <depend>pcl_ros</depend>
+  <depend>pcl_conversions</depend>
+  <depend>tf2</depend>
+  <depend>tf2_ros</depend>
+  <depend>tf2_geometry_msgs</depend>
+  <exec_depend>skidbot_gazebo</exec_depend>
+  <exec_depend>scanmatcher</exec_depend>
+  <exec_depend>graph_based_slam</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

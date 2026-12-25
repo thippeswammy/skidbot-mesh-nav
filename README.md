@@ -1,6 +1,6 @@
-# mesh-navigation-robot
+# skidbot-mesh-nav
 
-Navigation over uneven terrain for `mesh_bot`, a simulated four-wheel robot with a 3D lidar and IMU, planning on a **3D mesh** with Move Base Flex and `mesh_navigation`.
+Navigation over uneven terrain for `skidbot`, a simulated four-wheel skid-steer robot with a 3D lidar and IMU, planning on a **3D mesh** with Move Base Flex and `mesh_navigation`.
 
 ## Status
 
@@ -8,7 +8,7 @@ Tested on ROS 2 Jazzy:
 
 | Part | State |
 |---|---|
-| Build of the mesh stack and `mesh_nav_bringup` | Works |
+| Build of the mesh stack and the `skidbot_*` packages | Works |
 | Simulation, localization, goal forwarding from RViz | Works |
 | Planning and driving on a flat test mesh, obstacle layer off | Works |
 | Planning on the included terrain maps | **Does not work** |
@@ -18,13 +18,26 @@ Two problems remain:
 1. **The included maps are not drivable surfaces.** They are an export of the world's collision shapes, with tops, bottoms and walls. `height_diff` marks almost every vertex as too steep. A new mesh of the ground surface is needed.
 2. **The obstacle layer blocks every path.** This happens even on a flat mesh. Its input is the raw point cloud, ground returns included, which is the likely reason.
 
+## Packages
+
+Each folder has one job.
+
+| Folder | What it holds |
+|---|---|
+| `skidbot_description` | The robot model |
+| `skidbot_gazebo` | Simulation: the terrain world |
+| `skidbot_mapping` | 3D lidar SLAM, grid maps, mesh generation, saved maps |
+| `skidbot_navigation` | Mesh navigation, localization, goal forwarding, and a Nav2 alternative |
+| `skidbot_bringup` | Simulation, perception and mesh server together |
+| `external` | Third-party code: `mesh_navigation`, `mesh_tools`, `move_base_flex`, `lvr2`, `lidarslam_ros2`, `elevation_mapping_cupy` |
+
 ## Build
 
 ```bash
-mkdir -p ws/src && cd ws/src
-git clone https://github.com/thippeswammy/mesh-navigation-robot
+mkdir -p skidbot-mesh-nav-ws/src && cd skidbot-mesh-nav-ws/src
+git clone https://github.com/thippeswammy/skidbot-mesh-nav
 cd ..
-colcon build --packages-up-to mesh_nav_bringup mbf_mesh_nav cvp_mesh_planner mesh_controller mesh_layers
+colcon build --packages-up-to skidbot_bringup mbf_mesh_nav cvp_mesh_planner mesh_controller mesh_layers
 source install/setup.bash
 ```
 
@@ -32,14 +45,24 @@ Building the whole workspace also builds `elevation_mapping_cupy`, which needs a
 
 ## Run
 
-```bash
-ros2 launch mesh_nav_bringup mesh_navigation_3d.launch.py
-```
+| Command | What it does |
+|---|---|
+| `ros2 launch skidbot_navigation sim_mesh_navigation.launch.py` | Simulation and mesh navigation: the main one |
+| `ros2 launch skidbot_gazebo simulation.launch.py` | Simulation only |
+| `ros2 launch skidbot_mapping mapping_3d.launch.py` | Simulation and 3D lidar SLAM |
+| `ros2 run skidbot_mapping record_slam.sh <name>` | Record a bag while mapping |
+| `ros2 launch skidbot_mapping mapping_from_bag.launch.py` | SLAM from a bag played with `ros2 bag play` |
+| `ros2 launch skidbot_navigation sim_nav2.launch.py` | Nav2 in place of the mesh planner (navigation not tested) |
+| `ros2 launch skidbot_bringup full_stack.launch.py` | Needs `elevation_mapping_cupy` and CUDA (not tested) |
 
-Sometimes the Gazebo to ROS bridge (`parameter_bridge`) crashes at startup, and no clock or sensor data arrives. Stop the launch and start it again.
+Since the split, `sim_mesh_navigation.launch.py` has been tested by sending a goal. The simulation, mapping and Nav2 launches were only checked for starting up.
 
-The RViz mesh and Move Base Flex plugins that the RViz layout refers to are not part of the build command above and were not tested. Goals sent with **2D Goal Pose** are forwarded to the mesh planner.
+Goals sent with RViz's **2D Goal Pose** are forwarded to the mesh planner. The RViz mesh and Move Base Flex plugins that the RViz layout refers to are not part of the build command above and were not tested.
 
-## Still here from before
+The bridge that carries `/clock` can abort with `failed to publish message`, mostly while nodes are starting. It restarts by itself. The sensor bridge has also aborted once at startup in testing; if no sensor data arrives, start the launch again.
 
-`navigation_3d.launch.py` uses Nav2 instead of the mesh planner. It stays until mesh navigation works on the terrain. Nav2 with a 3D lidar otherwise lives in [nav2-3d-lidar-robot](https://github.com/thippeswammy/nav2-3d-lidar-robot).
+## Related repositories
+
+- [diffbot-nav2](https://github.com/thippeswammy/diffbot-nav2): a different, two-wheel robot that navigates with Nav2 on a flat grid, for level floors.
+
+The layout before this split is tagged [`before-restructure`](https://github.com/thippeswammy/skidbot-mesh-nav/tree/before-restructure).

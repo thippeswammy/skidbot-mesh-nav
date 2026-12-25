@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>skidbot_bringup</name>
+  <version>0.1.0</version>
+  <description>Starts simulation, perception and mesh navigation for skidbot</description>
+  <maintainer email="thippeswamy636408@gmail.com">thippe</maintainer>
+  <license>TODO: License declaration</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>skidbot_gazebo</exec_depend>
+  <exec_depend>skidbot_mapping</exec_depend>
+  <exec_depend>skidbot_navigation</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
