@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>mesh-navigation-robot: 3D mesh navigation over uneven terrain in ROS 2</title>
+  <title>skidbot-mesh-nav: 3D mesh navigation over uneven terrain in ROS 2</title>
   <meta name="description" content="A ROS 2 workspace that brings together Move Base Flex, mesh_navigation, mesh_tools, LVR2, lidarslam_ros2 and elevation_mapping_cupy with a custom mesh_nav_bringup package: a Gazebo uneven-terrain world, a LiDAR robot, PCD, PLY and HDF5 terrain maps and launch files for mesh-based and grid-based navigation.">
   <meta name="theme-color" content="#06060f">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="mesh-navigation-robot: 3D mesh navigation over uneven terrain in ROS 2">
+  <meta property="og:title" content="skidbot-mesh-nav: 3D mesh navigation over uneven terrain in ROS 2">
   <meta property="og:description" content="A ROS 2 workspace that brings together Move Base Flex, mesh_navigation, mesh_tools, LVR2, lidarslam_ros2 and elevation_mapping_cupy with a custom mesh_nav_bringup package: a Gazebo uneven-terrain world, a LiDAR robot, PCD, PLY and HDF5 terrain maps and launch files for mesh-based and grid-based navigation.">
-  <meta property="og:url" content="https://thippeswammy.github.io/mesh-navigation-robot/">
-  <link rel="canonical" href="https://thippeswammy.github.io/mesh-navigation-robot/">
+  <meta property="og:url" content="https://thippeswammy.github.io/skidbot-mesh-nav/">
+  <link rel="canonical" href="https://thippeswammy.github.io/skidbot-mesh-nav/">
   <link rel="icon" href="https://avatars.githubusercontent.com/u/73697198?v=4">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -251,7 +251,7 @@
 <div class="progress" aria-hidden="true"><span></span></div>
 
 <header class="top">
-  <a class="brand" href="https://thippeswammy.github.io/"><img src="https://avatars.githubusercontent.com/u/73697198?v=4" alt=""><span class="t">Thippeswamy K S</span><span class="sep">/</span><span class="repo">mesh-navigation-robot</span></a>
+  <a class="brand" href="https://thippeswammy.github.io/"><img src="https://avatars.githubusercontent.com/u/73697198?v=4" alt=""><span class="t">Thippeswamy K S</span><span class="sep">/</span><span class="repo">skidbot-mesh-nav</span></a>
   <nav class="links" aria-label="Sections"><a href="#overview">Overview</a><a href="#credits">Credits</a><a href="#pipelines">Pipelines</a><a href="#robot">Robot &amp; world</a><a href="#quickstart">Quick start</a><a href="#related">Related</a><a class="cta-nav" href="https://thippeswammy.github.io/">Portfolio</a></nav>
 </header>
 
@@ -260,9 +260,9 @@
   <div class="hero">
     <div class="hero-left reveal">
       <div class="eyebrow">ROS 2 · Gazebo Sim · Mesh navigation</div>
-      <h1>mesh-navigation-robot: <span class="g">navigating uneven terrain on a 3D mesh</span></h1>
+      <h1>skidbot-mesh-nav: <span class="g">navigating uneven terrain on a 3D mesh</span></h1>
       <p class="lead">An integration workspace for driving a LiDAR robot over ramps and platforms in Gazebo. It bundles six open-source navigation and mapping projects next to <code>mesh_nav_bringup</code>, the package that ties them together: robot model, world, terrain maps, configuration, launch files and small glue nodes.</p>
-      <div class="btns"><a class="btn primary" href="https://github.com/thippeswammy/mesh-navigation-robot"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>Code on GitHub</a><a class="btn" href="https://github.com/thippeswammy/mesh-navigation-robot/blob/master/mesh_nav_bringup/README.md">Bringup README</a><a class="btn" href="https://github.com/thippeswammy/mesh-navigation-robot/blob/master/mesh_nav_bringup/pipeline_guide.md">Mesh pipeline guide</a></div>
+      <div class="btns"><a class="btn primary" href="https://github.com/thippeswammy/skidbot-mesh-nav"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>Code on GitHub</a><a class="btn" href="https://github.com/thippeswammy/skidbot-mesh-nav/blob/master/mesh_nav_bringup/README.md">Bringup README</a><a class="btn" href="https://github.com/thippeswammy/skidbot-mesh-nav/blob/master/mesh_nav_bringup/pipeline_guide.md">Mesh pipeline guide</a></div>
       <div class="tags"><span class="tag">ROS 2</span><span class="tag">Gazebo Sim (Ignition)</span><span class="tag">Move Base Flex</span><span class="tag">mesh_navigation</span><span class="tag">LVR2</span><span class="tag">lidarslam_ros2</span><span class="tag">elevation_mapping_cupy</span><span class="tag">grid_map</span><span class="tag">PCL</span><span class="tag">Nav2</span><span class="tag">C++</span><span class="tag">Python</span></div>
     </div>
     <div class="hero-right reveal"><div class="metrics"><div class="metric"><b>6</b><span>bundled upstream projects, credited below</span></div><div class="metric"><b>11</b><span>launch files in mesh_nav_bringup</span></div><div class="metric"><b>8</b><span>mesh cost layers configured for Move Base Flex</span></div><div class="metric"><b>.pcd .ply .dae .h5</b><span>terrain map formats in map/</span></div></div></div>
@@ -434,7 +434,7 @@ ros2 launch mesh_nav_bringup navigation_3d.launch.py map_pcd:=/path/to/map.pcd</
     <span>© 2026 Thippeswamy K S</span>
     <a href="https://thippeswammy.github.io/">Portfolio</a>
     <a href="https://github.com/thippeswammy">GitHub</a>
-    <a href="https://github.com/thippeswammy/mesh-navigation-robot">Source of this project</a>
+    <a href="https://github.com/thippeswammy/skidbot-mesh-nav">Source of this project</a>
   </div>
 </footer>
 
@@ -774,7 +774,7 @@ ros2 launch mesh_nav_bringup navigation_3d.launch.py map_pcd:=/path/to/map.pcd</
       };
     },
 
-    /* mesh-navigation-robot: elevation contour lines of a slowly shifting terrain */
+    /* skidbot-mesh-nav: elevation contour lines of a slowly shifting terrain */
     terrain: function (W, H, M) {
       var cs = W < 700 ? 26 : 22, nx = Math.ceil(W / cs) + 2, ny = Math.ceil(H / cs) + 2, F = new Float32Array(nx * ny), LV = 11;
       return function (ctx, t) {
