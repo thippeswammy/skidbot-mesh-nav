@@ -5,7 +5,7 @@ from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
-from launch_ros.actions import Node
+from launch_ros.actions import Node, SetParameter
 import xacro
 
 def generate_launch_description():
@@ -166,8 +166,10 @@ def generate_launch_description():
         remappings=[('/world/uneven_terrain/clock', '/clock')])
 
     return LaunchDescription([
+        DeclareLaunchArgument('use_sim_time', default_value='true',
+                              description='true: follow /clock (simulator or bag); false: wall clock'),
+        SetParameter(name='use_sim_time', value=LaunchConfiguration('use_sim_time')),
         clock_bridge,
-        DeclareLaunchArgument('use_sim_time', default_value='true', description='Use simulation (Gazebo) clock'),
         DeclareLaunchArgument('mesh_map_path', default_value=default_mesh_map, description='Path to .ply mesh file'),
         DeclareLaunchArgument('mesh_map_working_path', default_value=default_mesh_working, description='Path to .h5 working map file'),
         

@@ -8,8 +8,9 @@ echo "Recording to: $BAG_NAME"
 echo "Required topics: /input_cloud, /imu, /odom, /tf, /tf_static"
 
 # Record the topics
-# Exclude /clock to avoid conflicts during playback with --clock
-ros2 bag record \
+# --use-sim-time stamps the bag with the simulator's clock, like the data in it.
+# /clock itself is left out; play the bag with: ros2 bag play <bag> --clock
+ros2 bag record --use-sim-time \
     /input_cloud \
     /imu \
     /odom \

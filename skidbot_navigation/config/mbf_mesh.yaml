@@ -4,7 +4,6 @@ move_base_flex:
     robot_frame: 'base_footprint'
     odom_topic: '/model/skidbot/odometry'
 
-    use_sim_time: true
     force_stop_at_goal: true
     force_stop_on_cancel: true
 

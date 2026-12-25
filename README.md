@@ -52,14 +52,22 @@ Building the whole workspace also builds `elevation_mapping_cupy`, which needs a
 | `ros2 launch skidbot_mapping mapping_3d.launch.py` | Simulation and 3D lidar SLAM |
 | `ros2 run skidbot_mapping record_slam.sh <name>` | Record a bag while mapping |
 | `ros2 launch skidbot_mapping mapping_from_bag.launch.py` | SLAM from a bag played with `ros2 bag play` |
-| `ros2 launch skidbot_navigation sim_nav2.launch.py` | Nav2 in place of the mesh planner (navigation not tested) |
+| `ros2 launch skidbot_navigation sim_nav2.launch.py` | Nav2 in place of the mesh planner (does not work yet, see below) |
 | `ros2 launch skidbot_bringup full_stack.launch.py` | Needs `elevation_mapping_cupy` and CUDA (not tested) |
 
-Since the split, `sim_mesh_navigation.launch.py` has been tested by sending a goal. The simulation, mapping and Nav2 launches were only checked for starting up.
+Since the split, `sim_mesh_navigation.launch.py` has reached a goal only on a flat test mesh, with the `obstacle` and `obstacle_inflation` layers removed from `mbf_mesh.yaml`. As committed, it answers `No path found`. The simulation and mapping launches were only checked for starting up and using the right clock.
+
+`sim_nav2.launch.py` needs `ros-<distro>-spatio-temporal-voxel-layer`. Even with it, Nav2 does not become active on Jazzy: its bring-up also starts a collision monitor, which `nav2.yaml` does not configure, and stops there. The docking server it starts is not configured either.
 
 Goals sent with RViz's **2D Goal Pose** are forwarded to the mesh planner. The RViz mesh and Move Base Flex plugins that the RViz layout refers to are not part of the build command above and were not tested.
 
 The bridge that carries `/clock` can abort with `failed to publish message`, mostly while nodes are starting. It restarts by itself. The sensor bridge has also aborted once at startup in testing; if no sensor data arrives, start the launch again.
+
+## Clock
+
+Every launch file takes `use_sim_time` and applies it to all the nodes it starts. It is `true` by default, so time comes from `/clock` (Gazebo, or a bag being played). `grid_map_visualization.launch.py` and `elevation_mapping.launch.py` default to `false`, the computer's clock.
+
+`record_slam.sh` stamps the bag with simulator time. Play it with `ros2 bag play <folder> --clock` while `mapping_from_bag.launch.py` is running.
 
 ## Related repositories
 

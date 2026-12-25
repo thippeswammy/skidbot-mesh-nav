@@ -7,6 +7,7 @@
   <license>TODO: License declaration</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>spatio_temporal_voxel_layer</exec_depend>
   <exec_depend>skidbot_mapping</exec_depend>
   <exec_depend>robot_localization</exec_depend>
   <exec_depend>mbf_msgs</exec_depend>

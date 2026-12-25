@@ -4,7 +4,7 @@ from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
-from launch_ros.actions import Node
+from launch_ros.actions import Node, SetParameter
 import xacro
 
 def generate_launch_description():
@@ -147,8 +147,10 @@ def generate_launch_description():
         remappings=[('/world/uneven_terrain/clock', '/clock')])
 
     return LaunchDescription([
+        DeclareLaunchArgument('use_sim_time', default_value='true',
+                              description='true: follow /clock (simulator or bag); false: wall clock'),
+        SetParameter(name='use_sim_time', value=LaunchConfiguration('use_sim_time')),
         clock_bridge,
-        DeclareLaunchArgument('use_sim_time', default_value='true', description='Use sim time'),
         gazebo,
         spawn_entity,
         robot_state_publisher,

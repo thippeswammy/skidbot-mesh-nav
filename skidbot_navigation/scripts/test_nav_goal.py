@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 
+import sys
+
 import rclpy
 from rclpy.node import Node
+from rclpy.parameter import Parameter
 from geometry_msgs.msg import PoseStamped
 import time
 
@@ -9,7 +12,12 @@ class NavGoalPublisher(Node):
     def __init__(self):
         super().__init__('nav_goal_publisher')
         self.publisher_ = self.create_publisher(PoseStamped, '/goal_pose', 10)
+        if not any('use_sim_time' in arg for arg in sys.argv):   # a simulator tool: follow /clock
+            self.set_parameters([Parameter('use_sim_time', Parameter.Type.BOOL, True)])
         time.sleep(2) # Wait for connections
+        # until the first /clock message the time is zero
+        while rclpy.ok() and self.get_clock().now().nanoseconds == 0:
+            rclpy.spin_once(self, timeout_sec=0.1)
 
     def send_goal(self, x, y, z=0.0):
         msg = PoseStamped()
